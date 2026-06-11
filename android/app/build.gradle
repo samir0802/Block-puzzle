@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+
+android {
+    namespace 'com.example.block_puzzle_mania'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.block_puzzle_mania'
+        minSdkVersion 21
+        targetSdkVersion 34
+        versionCode 1
+        versionName '1.0.0'
+        multiDexEnabled true
+        manifestPlaceholders = [adMobApplicationId: 'ca-app-pub-3940256099942544~3347511713']
+    }
+
+    buildTypes {
+        release { signingConfig signingConfigs.debug }
+    }
+}
+
+flutter { source '../..' }
+
+dependencies { implementation 'androidx.multidex:multidex:2.0.1' }
